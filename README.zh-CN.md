@@ -1,15 +1,7 @@
-<p align="center">
-  <img src="assets/orbit-icon.png" width="112" height="112" alt="Orbit Icon" />
-</p>
-
 <h1 align="center">Orbit（浮标）</h1>
 
 <p align="center">
-  <strong>专为 Apple Silicon macOS 打造的液态玻璃与灵动刘海任务/记事浮窗。</strong>
-</p>
-
-<p align="center">
-  <a href="README.md">English</a> · <a href="README.zh-CN.md"><strong>简体中文</strong></a> · <a href="docs/USER_GUIDE.zh-CN.md">完整使用手册</a>
+  <strong>按 ⌥ Space，在编辑器或终端里记任务、存命令、开始专注。</strong>
 </p>
 
 <p align="center">
@@ -20,27 +12,67 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6366F1?style=flat-square" alt="MIT License" /></a>
 </p>
 
----
+<p align="center">
+  <a href="https://github.com/CxyHFY/orbit/releases/tag/v1.0.0"><strong>下载 Mac 版</strong></a> · <a href="#安装方式apple-silicon">安装说明</a> · <a href="docs/USER_GUIDE.zh-CN.md">使用手册</a> · <a href="README.md">English</a>
+</p>
 
-**Orbit（浮标）** 是一款原生菜单栏与悬浮个人任务/记事工具，融合 **Apple Liquid Glass（液态玻璃）** 与 **Antigravity（失重专注流）** 设计语言。零 Electron、零 Chromium、零云端锁定、零第三方 SwiftPM 依赖，完全基于 **Swift 6 + SwiftUI + AppKit + Carbon + ServiceManagement** 构建。
+![输入“修复搜索超时 !1 @现在 #api”，Orbit 预览优先级和标签，回车后开始 25 分钟倒计时](assets/readme/zh-CN/capture.gif)
+
+Orbit 常驻 macOS 菜单栏，任务和笔记会自动保存为本地 Markdown 文件。
+
+比如在 Xcode 里发现搜索超时，按 `⌥ Space` 唤出浮窗，输入 `修复搜索超时 !1 @现在 #api` 再回车。Orbit 会把任务标为 **P1**，加上 `#api` 标签，并启动默认的 **25 分钟**倒计时。
+
+## 收起主窗，继续专注
+
+把指针移到屏幕顶部的**灵动刘海**，就能查看今日任务、暂停计时，或输入 `. 弱网下也会复现 #api` 存一条笔记。把链接、文本或文件拖到刘海上，就能在浮流里找到它们。对于文件，Orbit 只记录本地路径。
+
+在浮窗里按 `⌘⇧P` 打开**悬浮胶囊**，把它拖到顺手的位置。收起主窗后，仍能看到当前任务和剩余时间。
+
+<p align="center">
+  <img src="assets/readme/zh-CN/notch.gif" width="720" alt="在灵动刘海输入一条弱网排查笔记，保存后刘海收起，悬浮胶囊继续显示任务和倒计时" />
+</p>
+
+## 从排查问题到写日报
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p><strong>焦点</strong> · <kbd>⌘1</kbd></p>
+      <p><a href="assets/readme/zh-CN/focus.webp"><img src="assets/readme/zh-CN/focus.webp" alt="曜石深色的焦点页，搜索超时任务正在计时，输入框预览明天到期的 P2 任务" width="100%" /></a></p>
+      <p>专注计时不中断，也能安排明天的任务。</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><strong>浮流</strong> · <kbd>⌘2</kbd></p>
+      <p><a href="assets/readme/zh-CN/stream.webp"><img src="assets/readme/zh-CN/stream.webp" alt="浮流里的 Swift 测试命令、Figma 笔记和 Safari 接口文档笔记" width="100%" /></a></p>
+      <p>按应用、仓库或标签找回命令，一键复制。</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><strong>草稿</strong> · <kbd>⌘3</kbd></p>
+      <p><a href="assets/readme/zh-CN/scratch.webp"><img src="assets/readme/zh-CN/scratch.webp" alt="多标签草稿板里的搜索超时复现步骤和下一步清单" width="100%" /></a></p>
+      <p>用 Markdown 写下复现步骤，选中一行就能转为任务。</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><strong>轨迹</strong> · <kbd>⌘4</kbd></p>
+      <p><a href="assets/readme/zh-CN/log.webp"><img src="assets/readme/zh-CN/log.webp" alt="轨迹按天列出完成项，今天已完成 3 项、专注 1 小时 6 分钟" width="100%" /></a></p>
+      <p>回顾完成项和专注时长，一键复制 Markdown 日报。</p>
+    </td>
+  </tr>
+</table>
 
 ## 核心亮点
 
-- **零空间跳转唤出（`⌥ Space`）** — 非激活无边框 `NSPanel`（`[.canJoinAllSpaces, .fullScreenAuxiliary]`），可悬浮于任意全屏 IDE、终端、AI 编程工具与浏览器之上，不打断 macOS Space。
-- **跨 SDK 原生 Liquid Glass** — macOS 26+ 运行时动态加载真实 `NSGlassEffectView`（macOS 27+ 自动开启交互式玻璃反馈），macOS 14–15 平滑回退 `NSVisualEffectView`。支持跟随系统 / 釉白玻璃 / 深空曜石及标准 / 通透密度切换。
-- **灵动刘海（Dynamic Notch Island）** — 自动感知 MacBook Air / Pro 物理刘海，磁吸微探与平滑悬停展开，内置快速录入框、原生拖拽收纳（文件 / 链接 / 文本），光标离开黑框瞬间收起失焦。
-- **可拖拽多功能悬浮胶囊（`⌘⇧P`）** — 釉白 / 曜石质感胶囊，按住任意位置即可平滑拖动而不误触按钮；集唤出主窗、草稿板、剪贴板静默收集与专注计时于一体。
-- **双语免空格速记解析** — 支持中英文指令、半角/全角符号（`!`/`！`、`@`/`＠`、`#`/`＃`）以及无空格连写（如 `修改材料！！@现在`、`排查超时!2@明天#后端`）。
-- **上下文引力（Context Gravity）** — GUI 捕获自动关联前台应用/窗口标题，CLI 捕获直接读取 `.git/HEAD` 记录 `repo@branch`。
-- **纯净 Markdown 草稿板（`⌘3`）** — 全宽等宽编辑区（禁用破坏代码的智能引号与破折号），支持多标签、双击重命名、选中行一键转为任务、实时行数/字数统计。
-- **本地优先仓库与实时 CLI（`orbit`）** — 原子写入 `~/.orbit/orbit.json` 时同步镜像 `tasks.md`、`scratch/*.md`、`daily/YYYY-MM-DD.md`，并通过 `DistributedNotificationCenter` 与桌面端实时双向同步。
-- **5 种主流语言零重启切换** — 简体中文（默认）、繁體中文、English、日本語、한국어。
+- **全屏时也能速记**，无需切换桌面。输入框支持中英文指令和全角符号，连写 `排查超时！2＠明天＃后端` 也可以。
+- **自动记录来源**，方便回到当时的工作环境。浮窗能记录前台应用和可读取的窗口标题，在 Git 项目里用 `orbit` 命令添加任务则会附上 `仓库名@分支名`。
+- **原生玻璃效果**随系统版本调整。macOS 26 及以上使用 Liquid Glass，macOS 14–15 使用系统视觉效果。外观可跟随系统，也可选釉白玻璃或深空曜石，还能切换标准和通透两种玻璃样式。
+- **五种语言随时切换**，无需重启。默认使用简体中文，也支持繁体中文、英语、日语和韩语。
 
-## 隐私与权限承诺
+## 数据与隐私
 
-- **零遥测、零账号、零联网** — 所有数据仅保存在本机 `~/.orbit`（可通过环境变量 `ORBIT_VAULT_DIR` 自定义）。
-- **零辅助功能 / 录屏权限弹窗** — 全局快捷键走原生 Carbon API；上下文识别仅使用系统公开工作区信息与本地 `.git/HEAD`。
-- **零第三方依赖** — 完全依赖苹果系统框架编译，体积轻盈、审计透明。
+Orbit 使用 Swift 6、SwiftUI 和 AppKit 构建，没有第三方依赖。无需注册账号，不收集遥测数据，全局快捷键无需辅助功能或屏幕录制权限。
+
+桌面端与 CLI 共用本机的 `~/.orbit/orbit.json`，在终端添加的任务会同步出现在浮窗里。Orbit 自动生成任务清单 `tasks.md`、草稿 `scratch/*.md` 和日报 `daily/YYYY-MM-DD.md`。可通过 `ORBIT_VAULT_DIR` 指定其他目录。
 
 ## 安装方式（Apple Silicon）
 

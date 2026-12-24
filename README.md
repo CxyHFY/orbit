@@ -1,15 +1,7 @@
-<p align="center">
-  <img src="assets/orbit-icon.png" width="112" height="112" alt="Orbit Icon" />
-</p>
-
 <h1 align="center">Orbit</h1>
 
 <p align="center">
-  <strong>Weightless Liquid Glass task, note, and Dynamic Notch Island HUD for Apple Silicon macOS.</strong>
-</p>
-
-<p align="center">
-  <a href="README.md"><strong>English</strong></a> · <a href="README.zh-CN.md">简体中文</a> · <a href="docs/USER_GUIDE.zh-CN.md">使用手册</a>
+  <strong>Press ⌥ Space to capture tasks and notes without leaving your editor.</strong>
 </p>
 
 <p align="center">
@@ -20,27 +12,67 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6366F1?style=flat-square" alt="MIT License" /></a>
 </p>
 
----
+<p align="center">
+  <a href="https://github.com/CxyHFY/orbit/releases/tag/v1.0.0"><strong>Download for Mac</strong></a> · <a href="#installation-apple-silicon">Install</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="docs/USER_GUIDE.zh-CN.md">中文手册</a>
+</p>
 
-**Orbit** is a native menu bar and floating HUD built for engineers and AI-assisted builders who live inside terminals, editors, and full-screen spaces. No Electron, no Chromium, no cloud sync lock-in, and zero third-party SwiftPM dependencies — pure **Swift 6 + SwiftUI + AppKit + Carbon + ServiceManagement**.
+![Orbit parses “Fix search timeouts !1 @now #api” and starts a 25-minute focus timer on Return](assets/readme/en/capture.gif)
+
+Orbit lives in the macOS menu bar and saves your tasks and notes as local Markdown files.
+
+In Xcode or Terminal, press `⌥ Space`, type `Fix search timeouts !1 @now #api`, and hit Return. Orbit marks the task **P1**, tags it `#api`, and starts the default **25-minute** focus timer.
+
+## Keep the timer in sight
+
+Hover over the **Dynamic Notch Island** to see today's tasks, pause the timer, or save a note like `. Also happens on slow Wi-Fi #api`. Drop a link, text, or a file onto the notch to save it to Stream. For files, Orbit records the local path.
+
+Press `⌘⇧P` in Orbit to show the **floating capsule**. Drag it beside your editor to keep the task and countdown visible after you hide the main window.
+
+<p align="center">
+  <img src="assets/readme/en/notch.gif" width="720" alt="A note about slow Wi-Fi is saved from the notch while the floating capsule keeps the task and timer visible" />
+</p>
+
+## From bug report to standup
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p><strong>Focus</strong> · <kbd>⌘1</kbd></p>
+      <p><a href="assets/readme/en/focus.webp"><img src="assets/readme/en/focus.webp" alt="Obsidian theme with an active search fix and a P2 task due tomorrow in the input preview" width="100%" /></a></p>
+      <p>Plan tomorrow’s work while your timer runs.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><strong>Stream</strong> · <kbd>⌘2</kbd></p>
+      <p><a href="assets/readme/en/stream.webp"><img src="assets/readme/en/stream.webp" alt="A Swift test command and notes from Figma and Safari, with filters for source and tag" width="100%" /></a></p>
+      <p>Find past commands by app, repo, or tag.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><strong>Scratch</strong> · <kbd>⌘3</kbd></p>
+      <p><a href="assets/readme/en/scratch.webp"><img src="assets/readme/en/scratch.webp" alt="A scratch tab with reproduction steps and a checklist for a search timeout" width="100%" /></a></p>
+      <p>Turn a line of Markdown into a task.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><strong>Log</strong> · <kbd>⌘4</kbd></p>
+      <p><a href="assets/readme/en/log.webp"><img src="assets/readme/en/log.webp" alt="Daily log with three tasks completed and one hour and six minutes of focus time" width="100%" /></a></p>
+      <p>Copy a standup with tasks and focus time.</p>
+    </td>
+  </tr>
+</table>
 
 ## Highlights
 
-- **Zero Space Switching (`⌥ Space`)** — Non-activating borderless `NSPanel` (`[.canJoinAllSpaces, .fullScreenAuxiliary]`) floats effortlessly above full-screen apps without pulling you out of your Space.
-- **Native Liquid Glass (Cross-SDK)** — Dynamically loads `NSGlassEffectView` at runtime on macOS 26+ (interactive feedback on macOS 27+) and gracefully falls back to `NSVisualEffectView` on macOS 14–15. Switch between System, Porcelain Light, and Obsidian Dark themes plus Regular / Clear glass density.
-- **Dynamic Notch Island** — Hardware-aware docking to MacBook Air & Pro notches with instant magnetic peek, hover expansion, quick capture input, native drag-and-drop shelf (files, links, text), and instant collapse the moment your cursor leaves the black notch region.
-- **Draggable Multipurpose Capsule (`⌘⇧P`)** — Compact porcelain/obsidian pill you can drag anywhere on screen without misfiring buttons, giving one-click access to Orbit, Scratchpad, silent clipboard capture, and focus controls.
-- **Omnibar Smart Parsing** — Supports both English and Chinese, half-width & full-width punctuation (`!`/`！`, `@`/`＠`, `#`/`＃`), and no-space directives (`!1@now#api` or `修改材料！！@现在`).
-- **Context Gravity** — GUI captures record the frontmost app/window badge; CLI captures detect your active Git `repo@branch` directly from `.git/HEAD`.
-- **Pure Markdown Scratchpad (`⌘3`)** — Full-width monospace editor with smart-quote/dash substitution disabled, multi-tab management, double-click tab rename, send selection/current line to Focus tasks, and live line/char counters.
-- **Local-First Markdown Vault & Live CLI (`orbit`)** — Atomic writes to `~/.orbit/orbit.json` automatically mirror to `tasks.md`, `scratch/*.md`, and `daily/YYYY-MM-DD.md`, synced live with the desktop app over `DistributedNotificationCenter`.
-- **5 Built-in Languages** — Simplified Chinese (default), Traditional Chinese, English, Japanese, and Korean with instant zero-restart switching.
+- **Stay in your Space.** The floating window works over full-screen apps. Orbit understands English and Chinese directives, including compact forms like `Fix search !1@now#api`.
+- **Remember the source.** Orbit can attach the active app and its window title when available. Add a task from a Git checkout with the `orbit` CLI to attach `repo@branch`.
+- **Native glass.** Orbit uses Liquid Glass on macOS 26+ and system visual effects on macOS 14–15. Follow the system appearance or choose Porcelain or Obsidian, with Regular or Clear glass.
+- **Five languages.** Switch between Simplified Chinese (default), Traditional Chinese, English, Japanese, and Korean without restarting.
 
-## Privacy & Permissions Promise
+## Data and privacy
 
-- **Zero telemetry, zero accounts, zero network calls** — Your data never leaves `~/.orbit` (overrideable via `ORBIT_VAULT_DIR`).
-- **Zero Accessibility or Screen Recording prompts** — Global hotkeys use native Carbon APIs; context detection uses standard AppKit workspace metadata and local `.git/HEAD` reads.
-- **Zero third-party dependencies** — Every line of Orbit compiles directly from Apple system frameworks.
+Orbit is built with Swift 6, SwiftUI, and AppKit, with zero third-party dependencies. It works offline without an account or telemetry. Global shortcuts require no Accessibility or Screen Recording permissions.
+
+The desktop app and CLI share `~/.orbit/orbit.json`. Add a task in Terminal and it appears in Orbit. Orbit writes Markdown copies of tasks, scratch tabs, and daily logs to the [local vault](#local-vault-layout). Set `ORBIT_VAULT_DIR` to use another folder.
 
 ## Installation (Apple Silicon)
 
