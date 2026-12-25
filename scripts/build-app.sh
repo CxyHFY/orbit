@@ -31,9 +31,9 @@ if [[ "$ACTIVE_DEV_DIR" == "/Library/Developer/CommandLineTools" && -d "$SDK_26"
 fi
 
 echo "Building Orbit v${APP_VERSION} (release, arm64)..."
-swift build -c release --arch arm64 "${SDK_ARGS[@]}"
+swift build -c release --arch arm64 ${SDK_ARGS[@]+"${SDK_ARGS[@]}"}
 
-BIN_DIR="$(swift build -c release --arch arm64 "${SDK_ARGS[@]}" --show-bin-path)"
+BIN_DIR="$(swift build -c release --arch arm64 ${SDK_ARGS[@]+"${SDK_ARGS[@]}"} --show-bin-path)"
 echo "Binary output: $BIN_DIR"
 
 echo "Generating Orbit.icns..."
