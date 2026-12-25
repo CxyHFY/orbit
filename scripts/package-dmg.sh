@@ -49,12 +49,26 @@ ditto "$STAGE_APP" "$DMG_STAGE/Orbit.app"
 ln -s /Applications "$DMG_STAGE/Applications"
 
 echo "Creating $DMG_PATH..."
-hdiutil create \
-  -volname "Orbit ${APP_VERSION}" \
-  -srcfolder "$DMG_STAGE" \
-  -ov \
-  -format UDZO \
-  "$DMG_PATH"
+DMG_CREATED=0
+for attempt in 1 2 3; do
+  rm -f "$DMG_PATH"
+  if hdiutil create \
+    -volname "Orbit ${APP_VERSION}" \
+    -srcfolder "$DMG_STAGE" \
+    -ov \
+    -format UDZO \
+    "$DMG_PATH"; then
+    DMG_CREATED=1
+    break
+  fi
+  echo "hdiutil create failed (attempt ${attempt}/3), retrying in 3s..." >&2
+  rm -f "$DMG_PATH"
+  sleep 3
+done
+if [[ "$DMG_CREATED" -ne 1 ]]; then
+  echo "Error: failed to create $DMG_PATH after 3 attempts" >&2
+  exit 1
+fi
 
 echo "Verifying $DMG_PATH..."
 hdiutil verify "$DMG_PATH"

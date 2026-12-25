@@ -116,6 +116,16 @@ echo "Ad-hoc signing $APP_BUNDLE..."
 codesign --force --deep --sign - "$APP_BUNDLE"
 codesign --verify --deep --strict "$APP_BUNDLE"
 
+echo "Verifying arm64 architecture..."
+for bin in "$MACOS_DIR/OrbitApp" "$HELPERS_DIR/orbit"; do
+  ARCHS="$(lipo -archs "$bin")"
+  echo "  $(basename "$bin"): $ARCHS"
+  if [[ " $ARCHS " != *" arm64 "* ]]; then
+    echo "Error: expected arm64 architecture in $bin (found: $ARCHS)" >&2
+    exit 1
+  fi
+done
+
 echo "Done!"
 echo "  Version: ${APP_VERSION}"
 echo "  Bundle ID: ${BUNDLE_ID}"
